@@ -49,7 +49,7 @@
     "react-dom": "^19.3.0",
     "resend": "^6.28.0",
     "tailwind-merge": "^3.6.0",
-    "zod": "^4.6.2"
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260911.1",
