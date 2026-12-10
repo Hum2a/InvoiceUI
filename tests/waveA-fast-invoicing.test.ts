@@ -310,7 +310,7 @@ describe('Wave A: Fast Invoicing Workflows (A01 - A04)', () => {
           reversed: false,
         },
       })
-      w = applyCommand(w, { type: 'share', id: oldInvoice.id, expires: '2026-12-31' })
+      w = applyCommand(w, { type: 'share', id: oldInvoice.id, expires: '2026-12-31' }, new Date('2026-09-15T12:00:00Z'))
 
       const issuedInvoice = w.invoices.find(i => i.id === oldInvoice.id)!
       expect(issuedInvoice.lifecycle).toBe('issued')

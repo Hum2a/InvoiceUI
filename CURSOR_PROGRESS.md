@@ -964,3 +964,14 @@ Update client directory records and invoice forms to support enriched billing fi
    - Production bundle build: **Successful (`npm run build`)**.
    - Agent config sync check: **Clean (`npm run sync:agents:check`)**.
    - Punctuation check: **0 em dashes, 0 en dashes**.
+
+## Dependabot rollup: vitest 5.1.2 and @neon/config 1.14.17
+
+1. **Dependency updates (`package.json`, `package-lock.json`)**:
+   - Applied the open Dependabot updates: `vitest` 5.0.0 to 5.1.2 (#4) and `@neon/config` 1.5.0 to 1.14.17 (#6), including transitive `@neon/sdk` 7.21.0.
+   - `neon.ts` still loads through `@neon/config/v1` with the existing auth, preview, and branch shape. No config migration.
+2. **Clock-stable tests**:
+   - Share, portal, and partial-payment assertions now pass an explicit business day. Wall-clock dates had moved past the 2026-09 and 2026-10 fixtures, so CI reported "Expiry must be in the future" and `overdue` instead of `partially paid` / `unpaid`.
+3. **Verification**:
+   - `npm ci`, `npm test` (196/196), `npm run check`, `npm run sync:agents:check`, `npm run build`, and `wrangler deploy --dry-run` passed.
+   - No lint script in package.json. Nothing held at the previous major.

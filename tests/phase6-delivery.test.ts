@@ -143,7 +143,9 @@ describe('Phase 6: Public Viewing & Download Links with Immediate Revocation', (
     w = applyCommand(w, { type: 'issue', id: i.id })
 
     const expiry = '2026-10-31'
-    w = applyCommand(w, { type: 'share', id: i.id, expires: expiry })
+    // Share expiry is compared with the business clock, not the day the suite happens to run.
+    const shareNow = new Date('2026-09-15T12:00:00Z')
+    w = applyCommand(w, { type: 'share', id: i.id, expires: expiry }, shareNow)
     const shared = w.invoices.find(x => x.id === i.id)!
     expect(shared.share).toBeDefined()
     expect(shared.share!.token).toHaveLength(72) // 2 concatenated UUIDs (high entropy)
@@ -158,7 +160,7 @@ describe('Phase 6: Public Viewing & Download Links with Immediate Revocation', (
   it('automatically revokes public share links when an issued invoice is voided', () => {
     let { w, i } = fixture()
     w = applyCommand(w, { type: 'issue', id: i.id })
-    w = applyCommand(w, { type: 'share', id: i.id, expires: '2026-10-31' })
+    w = applyCommand(w, { type: 'share', id: i.id, expires: '2026-10-31' }, new Date('2026-09-15T12:00:00Z'))
     expect(w.invoices[0].share).toBeDefined()
 
     w = applyCommand(w, { type: 'void', id: i.id, reason: 'Duplicate issue' })
