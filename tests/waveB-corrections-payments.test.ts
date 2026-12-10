@@ -342,7 +342,9 @@ describe('Wave B: B03 Canonical Client Payments with Allocations and Refunds', (
     expect(status(afterInv1, undefined, w.creditNotes)).toBe('paid')
 
     expect(totals(afterInv2, w.creditNotes).balance).toBe('250.00')
-    expect(status(afterInv2, undefined, w.creditNotes)).toBe('partially paid')
+    // Due 2026-09-30. Before that day the open balance is partially paid; afterwards it is overdue.
+    expect(status(afterInv2, '2026-09-15', w.creditNotes)).toBe('partially paid')
+    expect(status(afterInv2, '2026-10-01', w.creditNotes)).toBe('overdue')
 
     const p = w.payments!.find(x => x.id === paymentId)!
     expect(p.unallocated).toBe('0.00')

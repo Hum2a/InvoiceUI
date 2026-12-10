@@ -13,11 +13,14 @@ import {
   type Command,
 } from '../src/shared/domain'
 
-function cmd(w: Workspace, command: Command): Workspace {
-  const next = applyCommand(w, command)
+function cmd(w: Workspace, command: Command, now?: Date): Workspace {
+  const next = applyCommand(w, command, now)
   Object.assign(w, next)
   return w
 }
+
+// Portal expiry is checked against this clock, so the 2026-12-31 fixtures stay valid after that date.
+const portalNow = new Date('2026-09-12T12:00:00Z')
 
 function createTestWorkspace(): Workspace {
   const w = emptyWorkspace()
@@ -105,7 +108,7 @@ describe('Wave D: D03 Client Account View (Client Portal)', () => {
       expires: '2026-12-31',
       allowStatements: true,
       allowAttachments: true,
-    })
+    }, portalNow)
 
     const client = w.clients.find(c => c.id === clientId)!
     expect(client.portal).toBeDefined()
@@ -203,10 +206,10 @@ describe('Wave D: D03 Client Account View (Client Portal)', () => {
       expires: '2026-12-31',
       allowStatements: true,
       allowAttachments: true,
-    })
+    }, portalNow)
 
     const token = w.clients.find(c => c.id === clientId)!.portal!.token
-    const portalView = buildClientPortalView(w, token)
+    const portalView = buildClientPortalView(w, token, portalNow)
 
     // Verify authorized client info
     expect(portalView.client.name).toBe('Nexus Tech Ltd')
@@ -275,10 +278,10 @@ describe('Wave D: D03 Client Account View (Client Portal)', () => {
       expires: '2026-12-31',
       allowedInvoiceIds: [inv1Id],
       allowStatements: false,
-    })
+    }, portalNow)
 
     const token = w.clients.find(c => c.id === clientId)!.portal!.token
-    let view = buildClientPortalView(w, token)
+    let view = buildClientPortalView(w, token, portalNow)
     expect(view.invoices.length).toBe(1)
     expect(view.invoices[0].id).toBe(inv1Id)
     expect(view.allowStatements).toBe(false)
@@ -319,7 +322,7 @@ describe('Wave D: D03 Client Account View (Client Portal)', () => {
       type: 'sharePortal',
       clientId,
       expires: '2026-12-31',
-    })
+    }, portalNow)
 
     const token = w.clients.find(c => c.id === clientId)!.portal!.token
 
@@ -336,7 +339,7 @@ describe('Wave D: D03 Client Account View (Client Portal)', () => {
         reference: 'BACS-REF-9921',
         notes: 'Paid via direct bank transfer this afternoon.',
       },
-    })
+    }, portalNow)
 
     // 1. Verify ledger remains untouched (balance is still 2500.00, no unverified payments added)
     const inv = w.invoices.find(i => i.id === invId)!

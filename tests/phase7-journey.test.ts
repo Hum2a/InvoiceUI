@@ -7,7 +7,6 @@ import {
   applyCommand,
   totals,
   status,
-  today,
   addDays,
   type Workspace,
   type Invoice,
@@ -176,7 +175,7 @@ describe('Phase 7: End-to-End Synthetic Journey & Polish', () => {
       type: 'share',
       id: issued.id,
       expires: '2026-10-15',
-    })
+    }, new Date('2026-09-16T12:00:00Z'))
     expect(w.invoices[0].share?.token).toBeDefined()
     expect(w.invoices[0].share?.expires).toBe('2026-10-15')
 
@@ -185,7 +184,8 @@ describe('Phase 7: End-to-End Synthetic Journey & Polish', () => {
     expect(w.invoices[0].share).toBeUndefined()
 
     // 7. Payment Ledger Journey: Unpaid -> Partially Paid -> Paid -> Reversal
-    const currentDay = today('Europe/London')
+    // Due 2026-09-29 (issue 2026-09-15 plus 14-day terms). Evaluate payment state on the settlement day.
+    const currentDay = '2026-09-20'
     expect(status(w.invoices[0], currentDay)).toBe('unpaid')
 
     // Record partial payment: £4,000 via BACS
@@ -224,6 +224,7 @@ describe('Phase 7: End-to-End Synthetic Journey & Polish', () => {
     expect(totals(w.invoices[0]).paid).toBe('4000.00')
     expect(totals(w.invoices[0]).balance).toBe('5000.00')
     expect(status(w.invoices[0], currentDay)).toBe('partially paid')
+    expect(status(w.invoices[0], '2026-09-30')).toBe('overdue')
 
 
     // 8. Machine-Readable Export Generation
