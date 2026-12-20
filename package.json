@@ -48,7 +48,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.3.0",
     "resend": "^6.28.0",
-    "tailwind-merge": "^3.6.0",
+    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.5"
   },
   "devDependencies": {
