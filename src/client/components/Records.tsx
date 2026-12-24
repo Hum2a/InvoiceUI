@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { TokenSettings } from './TokenSettings'
 import {
   blankClient,
   money,
@@ -3001,6 +3002,8 @@ export function Settings({
           />
         </div>
       </form>
+
+      <TokenSettings />
 
       <section className="panel mt-6">
         <div className="section-heading">

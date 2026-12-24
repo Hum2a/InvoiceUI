@@ -26,7 +26,7 @@ function splitStatements(sqlText) {
   return statements
 }
 
-for(const name of ['0001_workspace.sql', '0002_row_level_security.sql', '0003_app_role_rls.sql']) {
+for(const name of ['0001_workspace.sql', '0002_row_level_security.sql', '0003_app_role_rls.sql', '0004_api_tokens.sql']) {
  const rows=await sql`SELECT name FROM invoiceui_migrations WHERE name=${name}`
  if(rows.length){console.log(`${name}: already applied`);continue}
  const source=await readFile(new URL(`../migrations/${name}`,import.meta.url),'utf8')
