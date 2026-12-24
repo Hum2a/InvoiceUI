@@ -965,6 +965,12 @@ Update client directory records and invoice forms to support enriched billing fi
    - Agent config sync check: **Clean (`npm run sync:agents:check`)**.
    - Punctuation check: **0 em dashes, 0 en dashes**.
 
+## GitHub Actions Neon migrations on deploy
+
+- Inspected current migration path: reviewed SQL in `migrations/` applied by `scripts/migrate.mjs` (`npm run db:migrate`) via Neon serverless, with `invoiceui_migrations` for idempotent re-runs. `0000_initial.sql` remains unused by the runner. `.github/workflows/deploy.yml` deploys the Worker on `master` / `workflow_dispatch`; there was no automated schema apply.
+- Added an `Apply Neon migrations` job that runs before Cloudflare deploy, using `secrets.DATABASE_URL`. The job fails with a clear Actions error if that secret is empty. `deploy` `needs: migrate` so a failed or missing-secret migration blocks the Worker publish.
+- Clarified the migrate script error message for CI vs local `.dev.vars`. Did not hardcode connection strings.
+
 ## Dependabot rollup: vitest 5.1.2 and @neon/config 1.14.17
 
 1. **Dependency updates (`package.json`, `package-lock.json`)**:

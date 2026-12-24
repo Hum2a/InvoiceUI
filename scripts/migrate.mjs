@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { neon } from '@neondatabase/serverless'
 try { process.loadEnvFile('.dev.vars') } catch {}
-if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing. Add it to .dev.vars.')
+if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing. Set it in .dev.vars locally or as the GitHub Actions DATABASE_URL secret.')
 const sql=neon(process.env.DATABASE_URL)
 await sql`CREATE TABLE IF NOT EXISTS invoiceui_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`
 function splitStatements(sqlText) {

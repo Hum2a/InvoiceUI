@@ -139,8 +139,8 @@ Tests use synthetic fixtures and fake provider credentials. Do not commit live i
 ## Deploy
 
 1. Confirm Neon, R2 bucket `invoice-ui-documents`, Resend domain and Worker secrets.
-2. `npm run db:migrate` against the target database (backup production data first).
-3. `npm run dry-run`, then `npm run deploy`.
+2. Store the Neon connection string as the GitHub Actions secret `DATABASE_URL`. Pushes to `master` (and manual `workflow_dispatch`) run `npm run db:migrate` before the Worker deploy. The runner is idempotent: applied files are recorded in `invoiceui_migrations` and skipped on re-run. Backup production data before a first-time or risky schema change; you can still run `npm run db:migrate` locally against the target database.
+3. `npm run dry-run`, then `npm run deploy` (or rely on `.github/workflows/deploy.yml`).
 4. Attach `invoiceui.humza.website` to the Worker in Cloudflare.
 
 Do not send real client email as a smoke test. Use a designated test recipient or mocked delivery.
